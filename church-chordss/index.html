@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChurchChords - Worship Chord Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ChurchChords home">
+      <span class="brand-icon">C</span>
+      <span>
+        <strong>ChurchChords</strong>
+        <small>Worship made simple</small>
+      </span>
+    </a>
+    <a class="header-link" href="admin.html">Admin studio <span>↗</span></a>
+  </header>
+
+  <main class="public-page">
+    <section class="intro">
+      <p class="eyebrow"><span></span> Your worship library</p>
+      <h1 class="praise-title">
+        <span>Praise the Lord</span>
+      </h1>
+      <p class="intro-copy">Chords, lyrics, and the tools you need for a focused worship session.</p>
+
+      <label class="hero-search">
+        <span class="search-glyph">⌕</span>
+        <input id="search" type="search" placeholder="Search songs or categories..." autocomplete="off" />
+        <kbd>/</kbd>
+      </label>
+
+      <div class="filter-row" id="categoryFilters">
+        <button class="filter active" type="button" data-category="all">All songs</button>
+        <button class="filter" type="button" data-category="favorites">♡ Favorites</button>
+        <button class="filter" id="setsButton" type="button">☷ Sets</button>
+      </div>
+    </section>
+
+    <section class="library-layout">
+      <aside class="song-browser">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Library</p>
+            <h2 id="libraryTitle">All songs</h2>
+          </div>
+          <span class="count-badge" id="songCount">0</span>
+        </div>
+        <ul id="songList" class="song-list"></ul>
+      </aside>
+
+      <section class="song-workspace">
+        <div id="emptyState" class="empty-workspace">
+          <div class="empty-art">♪</div>
+          <p class="eyebrow">Ready when you are</p>
+          <h2>Choose a song to begin</h2>
+          <p>Select a song from your library and your chords will appear here.</p>
+        </div>
+
+        <div id="songView" class="song-view" hidden>
+          <div class="song-view-header">
+            <div>
+              <p class="eyebrow" id="songCategory">Worship</p>
+              <h2 id="songTitle"></h2>
+              <p class="song-key">Original key <strong id="originalKey">-</strong> <span>•</span> Playing in <strong id="playingKey">-</strong> <span>•</span> <strong id="songTempo">- BPM</strong></p>
+            </div>
+            <div class="song-view-actions">
+              <button id="setSongButton" class="set-song-button" type="button">+ Add to set</button>
+              <button id="favoriteButton" class="favorite-button" type="button" aria-label="Add song to favorites">♡</button>
+            </div>
+          </div>
+
+          <div class="control-bar">
+            <div class="control-group">
+              <span class="control-label">Key</span>
+              <button class="round-control" type="button" data-transpose="-1" aria-label="Transpose down">−</button>
+              <strong id="transposeLabel">0</strong>
+              <button class="round-control" type="button" data-transpose="1" aria-label="Transpose up">+</button>
+            </div>
+            <div class="control-divider"></div>
+            <div class="control-group scroll-controls">
+              <span class="control-label">Auto scroll</span>
+              <button id="scrollToggle" class="scroll-toggle" type="button"><span>▶</span> Start</button>
+              <label class="speed-control">
+                <span>Speed</span>
+                <input id="scrollSpeed" type="range" min="0.5" max="8" step="0.5" value="3" />
+                <strong id="speedLabel">3</strong>
+              </label>
+            </div>
+            <div class="control-divider"></div>
+            <div class="control-group utility-controls">
+              <button id="printSongButton" class="utility-button" type="button">Print / PDF</button>
+              <button id="fullscreenButton" class="utility-button" type="button">Full screen</button>
+            </div>
+          </div>
+
+          <article id="lyricsArea" class="lyrics-panel"></article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="setsModal" class="modal-backdrop" hidden>
+    <section class="sets-card" role="dialog" aria-modal="true" aria-labelledby="setsTitle">
+      <div class="sets-header">
+        <div>
+          <p class="eyebrow">Personal setlists</p>
+          <h2 id="setsTitle">Your sets</h2>
+        </div>
+        <button class="close-button" id="closeSetsButton" type="button" aria-label="Close sets">×</button>
+      </div>
+      <form id="newSetForm" class="new-set-form">
+        <input id="newSetName" required placeholder="Set name, e.g. Sunday Service" maxlength="50" />
+        <button class="primary-button" type="submit">Create set</button>
+      </form>
+      <div id="setsList" class="sets-list"></div>
+      <section id="setSongsEditor" class="set-songs-editor" hidden>
+        <div class="set-songs-editor-header">
+          <div>
+            <p class="eyebrow">Choose multiple songs</p>
+            <h3 id="setSongsEditorTitle"></h3>
+          </div>
+          <button id="hideSetSongsButton" class="secondary-button" type="button">Done</button>
+        </div>
+        <label class="set-song-search">
+          <span>⌕</span>
+          <input id="setSongSearch" type="search" placeholder="Search songs to add..." autocomplete="off" />
+        </label>
+        <div id="setOrderPanel" class="set-order-panel" hidden>
+          <p class="set-order-label">Service order <small>Press and hold, then drag to reorder.</small></p>
+          <div id="setOrderList" class="set-order-list"></div>
+        </div>
+        <div id="setSongChecklist" class="set-song-checklist"></div>
+      </section>
+      <p class="sets-note">Sets are saved on this device, so each person can keep their own song selections.</p>
+    </section>
+  </div>
+
+  <div id="printModal" class="modal-backdrop" hidden>
+    <section class="print-preview-card" role="dialog" aria-modal="true" aria-labelledby="printPreviewTitle">
+      <div class="print-preview-toolbar">
+        <div>
+          <p class="eyebrow">Print preview</p>
+          <h2>Song sheet</h2>
+        </div>
+        <div class="print-preview-actions">
+          <button id="closePrintButton" class="secondary-button" type="button">Close</button>
+          <button id="confirmPrintButton" class="primary-button" type="button">Print or Save PDF</button>
+        </div>
+      </div>
+      <article id="printSheet" class="print-sheet">
+        <div class="print-sheet-header">
+          <h2 id="printPreviewTitle"></h2>
+          <p id="printSongMeta"></p>
+        </div>
+        <div id="printLyrics" class="print-lyrics"></div>
+      </article>
+    </section>
+  </div>
+
+  <footer>
+    <span>ChurchChords</span>
+    <span>Made for worship teams</span>
+  </footer>
+
+  <script src="songs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

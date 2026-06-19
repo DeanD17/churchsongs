@@ -1,0 +1,7 @@
+{
+  "name": "church-chords",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

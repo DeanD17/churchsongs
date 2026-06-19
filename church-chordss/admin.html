@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Studio - ChurchChords</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">C</span>
+      <span>
+        <strong>ChurchChords</strong>
+        <small>Admin studio</small>
+      </span>
+    </a>
+    <a class="header-link" href="index.html">← Back to library</a>
+  </header>
+
+  <main id="adminLogin" class="admin-login-page">
+    <section class="login-card">
+      <span class="login-mark">C</span>
+      <p class="eyebrow">Protected access</p>
+      <h1>Admin <em>studio.</em></h1>
+      <p class="intro-copy">Enter the admin password to manage your ChurchChords library.</p>
+      <form id="loginForm" class="login-form">
+        <label>
+          <span>Admin password</span>
+          <input id="adminPassword" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter password" required />
+        </label>
+        <p id="loginError" class="login-error" role="alert" hidden>That password is incorrect. Please try again.</p>
+        <button class="primary-button" type="submit">Enter admin studio</button>
+      </form>
+    </section>
+  </main>
+
+  <main id="adminDashboard" class="admin-page" hidden>
+    <section class="admin-intro">
+      <div>
+        <p class="eyebrow"><span></span> Admin studio</p>
+        <h1>Shape your <em>song library.</em></h1>
+        <p class="intro-copy">Add songs, update chords, and keep your worship catalog ready.</p>
+      </div>
+      <div class="admin-intro-actions">
+        <button class="secondary-button" type="button" id="logoutButton">Log out</button>
+        <button class="primary-button" type="button" id="addSongButton">+ Add new song</button>
+      </div>
+    </section>
+
+    <section class="admin-card">
+      <div class="admin-toolbar">
+        <div>
+          <p class="eyebrow">Song database</p>
+          <h2><span id="adminSongCount">0</span> songs</h2>
+        </div>
+        <label class="compact-search">
+          <span>⌕</span>
+          <input id="adminSearch" type="search" placeholder="Search songs..." />
+        </label>
+      </div>
+      <div id="songAdminList" class="admin-song-list"></div>
+    </section>
+  </main>
+
+  <div id="editorModal" class="modal-backdrop" hidden>
+    <section class="editor-card" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="editor-header">
+        <div>
+          <p class="eyebrow">Song editor</p>
+          <h2 id="editorTitle">Add a new song</h2>
+        </div>
+        <button class="close-button" id="closeEditorButton" type="button" aria-label="Close editor">×</button>
+      </div>
+      <form id="songForm" class="editor-form">
+        <div class="form-grid">
+          <label>
+            <span>Song title</span>
+            <input id="title" required placeholder="e.g. Goodness of God" />
+          </label>
+          <label>
+            <span>Category</span>
+            <input id="category" list="categoryOptions" required placeholder="e.g. Worship" />
+            <datalist id="categoryOptions"></datalist>
+          </label>
+          <label>
+            <span>Original key</span>
+            <select id="key" required>
+              <option value="">Select key</option>
+              <option>C</option><option>C#</option><option>D</option><option>Eb</option>
+              <option>E</option><option>F</option><option>F#</option><option>G</option>
+              <option>Ab</option><option>A</option><option>Bb</option><option>B</option>
+            </select>
+          </label>
+          <label>
+            <span>Tempo <small>BPM</small></span>
+            <input id="tempo" type="number" min="30" max="240" step="1" required placeholder="72" />
+          </label>
+        </div>
+        <label>
+          <span>Lyrics and chords <small>Use square brackets for chords, like [G]Amazing grace.</small></span>
+          <textarea id="lyrics" required placeholder="[G]Lyrics go here&#10;[C]Add chords inside square brackets"></textarea>
+        </label>
+        <section class="chord-picker" aria-labelledby="chordPickerTitle">
+          <div class="chord-picker-header">
+            <div>
+              <p class="eyebrow">Quick insert</p>
+              <h3 id="chordPickerTitle">Chord palette</h3>
+            </div>
+            <p>Tap a chord to add it at your cursor.</p>
+          </div>
+          <div class="chord-tabs" role="tablist" aria-label="Chord types">
+            <button class="chord-tab active" type="button" data-chord-type="major">Major</button>
+            <button class="chord-tab" type="button" data-chord-type="minor">Minor</button>
+            <button class="chord-tab" type="button" data-chord-type="seventh">Seventh</button>
+          </div>
+          <div id="chordButtons" class="chord-buttons"></div>
+        </section>
+        <div class="editor-actions">
+          <button class="secondary-button" id="cancelEditorButton" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save song</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="songs.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
